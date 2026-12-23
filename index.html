@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusPath — Application Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="mark">c</span> campus<span>path</span></a>
+    <div class="student"><div class="avatar">AR</div><div><b>Alex Rivera</b><small>Computer Science · Year 3</small></div></div>
+    <div class="nav-label">STUDENT WORKSPACE</div>
+    <a class="nav active" href="#applications"><span>▤</span> My applications</a>
+    <div class="side-note"><b>Stay one step ahead</b><p>Keep every application, update and next action in one place.</p></div>
+    <div class="side-bottom">CampusPath · Student prototype</div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb">Student workspace <span>/</span> <b>My applications</b></div><div class="top-right"><span class="demo">DEMO DATA</span><div class="avatar small">AR</div></div></header>
+    <section class="page" id="applications">
+      <div class="heading"><div><div class="eyebrow">YOUR CAREER, ORGANIZED</div><h1>My applications</h1><p>See where things stand and know what to do next.</p></div><button class="primary" id="addBtn">＋ Add application</button></div>
+      <div class="stats">
+        <article><span>Applications tracked</span><b id="total">06</b><small>Across your opportunities</small></article>
+        <article><span>Awaiting a response</span><b id="waiting">03</b><small>Submitted or in review</small></article>
+        <article><span>Interviews</span><b id="interviews">02</b><small>Prepare for your next step</small></article>
+        <article class="next"><span>Next action</span><b>Oct 17</b><small>Northstar Labs · Interview</small></article>
+      </div>
+      <section class="panel">
+        <div class="panel-head"><div><h2>Application pipeline</h2><p>A single view of every opportunity you have applied for.</p></div><label class="search"><span>⌕</span><input id="search" placeholder="Search role or company" type="search"></label></div>
+        <div class="filters" role="group" aria-label="Filter applications">
+          <button class="filter active" data-filter="All">All <em id="allCount">6</em></button>
+          <button class="filter" data-filter="Submitted">Submitted</button>
+          <button class="filter" data-filter="In review">In review</button>
+          <button class="filter" data-filter="Interview">Interview</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>ROLE & COMPANY</th><th>DATE APPLIED</th><th>STATUS</th><th>NEXT STEP</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="table-foot"><span id="shown">Showing 6 applications</span><span>All listings and records are fictional</span></div>
+      </section>
+      <div class="tip"><div class="tip-icon">✦</div><div><b>A small tip</b><p>After an interview, add a reminder to send a thank-you note within 24 hours.</p></div></div>
+    </section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modal"><form class="modal" id="appForm"><button type="button" class="close" id="close" aria-label="Close">×</button><div class="eyebrow">KEEP YOUR SEARCH ORGANIZED</div><h2>Add an application</h2><label>Job title<input required name="role" placeholder="e.g. Data Analyst Intern"></label><label>Company<input required name="company" placeholder="e.g. Northstar Labs"></label><div class="two"><label>Date applied<input required name="date" type="date" value="2026-10-14"></label><label>Status<select name="status"><option>Submitted</option><option>In review</option><option>Interview</option></select></label></div><label>Next step<input name="next" placeholder="e.g. Follow up next week"></label><div class="modal-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button class="primary" type="submit">Save application</button></div></form></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
